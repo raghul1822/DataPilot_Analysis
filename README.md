@@ -1,4 +1,4 @@
-# 🧭 DataPilot – Data Profiling & Exploratory Data Analysis
+# DataPilot – Data Profiling & Exploratory Data Analysis
 
 **DataPilot** is a Python-powered data profiling and exploratory data analysis (EDA) application built with Streamlit. It helps users understand, inspect, analyze, and visualize CSV datasets through an interactive dashboard.
 
@@ -6,48 +6,48 @@ The application provides dataset overviews, statistical summaries, data quality 
 
 ---
 
-## 🚀 Features
+## Features
 
-### 📂 Dataset Import
+### Dataset Import
 - Upload CSV datasets.
 - Load built-in sample datasets.
 - Validate uploaded files.
 - Handle common CSV loading errors.
 - Configurable upload size and row limits.
 
-### 📊 Dataset Overview
+### Dataset Overview
 - Total number of rows and columns.
 - Missing values overview.
 - Duplicate row detection.
 - Dataset memory usage.
 - Quick dataset statistics.
 
-### 🔍 Data Profiling
+### Data Profiling
 - Automatic column type identification.
 - Column-wise data profiling.
 - Numerical statistical summaries.
 - Missing value detection.
 - Duplicate and data quality warnings.
 
-### 📈 Interactive Data Visualization
+### Interactive Data Visualization
 - Numerical distribution using histograms.
 - Top categorical value analysis.
 - Interactive scatter plots.
 - Correlation heatmaps.
 - Interactive charts powered by Plotly.
 
-### 📥 Data Export
+### Data Export
 - Preview dataset records.
 - Download CSV data.
 
-### 🎨 Interactive Dashboard
+### Interactive Dashboard
 - Clean and professional dashboard interface.
 - Streamlit-powered interactive components.
 - Organized data exploration workspace.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -63,7 +63,7 @@ The application provides dataset overviews, statistical summaries, data quality 
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Datapilot/
@@ -91,7 +91,7 @@ Datapilot/
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### 1. Clone the repository
 
@@ -133,7 +133,7 @@ http://localhost:8501
 
 ---
 
-## 🧪 Run Tests
+## Run Tests
 
 Execute the automated test suite:
 
@@ -141,7 +141,7 @@ Execute the automated test suite:
 uv run pytest -v
 ```
 
-## 🧹 Code Quality
+## Code Quality
 
 Run Ruff linting:
 
@@ -157,7 +157,7 @@ uv run ruff format .
 
 ---
 
-## 💡 How It Works
+## How It Works
 
 1. Import a CSV dataset or load the sample dataset.
 2. Inspect the dataset overview.
@@ -169,7 +169,7 @@ uv run ruff format .
 
 ---
 
-## 🎯 Project Objective
+## Project Objective
 
 The objective of DataPilot is to simplify the initial stages of data analysis by bringing dataset inspection, data profiling, data quality checks, statistical analysis, and visualization into a single interactive application.
 
@@ -177,7 +177,7 @@ It is designed as a practical Python data analysis project with a modular archit
 
 ---
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - Excel file support.
 - Advanced data quality reports.
@@ -192,30 +192,19 @@ It is designed as a practical Python data analysis project with a modular archit
 
 ---
 
-## ⚠️ Current Limitations
+## Current Limitations
 
 - CSV file support is currently implemented.
 - Dataset processing is subject to configured file-size and row limits.
 - Uploaded datasets are processed during the application session and are not persistently stored.
 
----
-
-## 👨‍💻 Author
-
-**Raghul A.**
-
-B.E. Computer Science and Engineering  
-Aspiring AI Engineer | Python Developer
-
-- GitHub: https://github.com/raghul1822
-- LinkedIn: https://linkedin.com/in/raghul-ai
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License.
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+If you find this project useful, consider giving it a star!
