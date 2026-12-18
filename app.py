@@ -26,7 +26,7 @@ MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 
 st.set_page_config(
     page_title="DataPilot | Data Intelligence",
-    page_icon="🧭",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -262,11 +262,11 @@ def render_sidebar():
 
         st.markdown(
             """
-            - 📂 Dataset Import
-            - 📊 Data Overview
-            - 🔍 Data Profiling
-            - 📈 Data Exploration
-            - 🧹 Data Quality
+            - Dataset Import
+            - Data Overview
+            - Data Profiling
+            - Data Exploration
+            - Data Quality
             """
         )
 
@@ -574,15 +574,15 @@ def main():
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            st.markdown("#### 📊 Data Overview")
+            st.markdown("#### Data Overview")
             st.caption("Understand dataset dimensions, missing values and duplicates.")
 
         with col2:
-            st.markdown("#### 🔍 Data Profiling")
+            st.markdown("#### Data Profiling")
             st.caption("Inspect column types and numerical statistics.")
 
         with col3:
-            st.markdown("#### 📈 Data Exploration")
+            st.markdown("#### Data Exploration")
             st.caption("Explore distributions and relationships with interactive charts.")
 
         return
@@ -609,9 +609,9 @@ def main():
 
     preview_tab, profile_tab, explore_tab = st.tabs(
         [
-            "📋 Data Preview",
-            "🔍 Data Profile",
-            "📈 Data Exploration",
+            "Data Preview",
+            "Data Profile",
+            "Data Exploration",
         ]
     )
 
