@@ -1,49 +1,39 @@
 # DataPilot – Data Profiling & Exploratory Data Analysis
 
-**DataPilot** is a Python-powered data profiling and exploratory data analysis (EDA) application built with Streamlit. It helps users understand, inspect, analyze, and visualize CSV datasets through an interactive dashboard.
-
-The application provides dataset overviews, statistical summaries, data quality checks, missing value analysis, duplicate detection, and interactive visualizations — all in one workspace.
+**DataPilot** is a Python data profiling and exploratory data analysis (EDA) application built with Streamlit. Upload a CSV file and get a dataset overview, column-level profiling, data quality warnings, statistical summaries, interactive charts, and a downloadable export, all in one workspace.
 
 ---
 
 ## Features
 
 ### Dataset Import
-- Upload CSV datasets.
-- Load built-in sample datasets.
-- Validate uploaded files.
-- Handle common CSV loading errors.
-- Configurable upload size and row limits.
+- Upload a CSV file (up to 50 MB and 500,000 rows).
+- Load the built-in synthetic sales sample (500 rows) to try the app without a file.
+- Clear error messages for empty files, unparseable CSVs, files with no columns, and files that exceed the size or row limits.
+- Blank and auto-named headers (such as `Unnamed: 2`) are renamed to readable names like `column_2`.
 
 ### Dataset Overview
-- Total number of rows and columns.
-- Missing values overview.
-- Duplicate row detection.
+- Total rows and columns.
+- Percentage of missing cells.
+- Number of duplicate rows.
 - Dataset memory usage.
-- Quick dataset statistics.
 
 ### Data Profiling
-- Automatic column type identification.
-- Column-wise data profiling.
-- Numerical statistical summaries.
-- Missing value detection.
-- Duplicate and data quality warnings.
+- Column type classification: numeric, boolean, datetime, categorical, text, or empty.
+- Per-column details: pandas dtype, missing count and percentage, distinct values, and an example value.
+- Numerical statistics: count, mean, standard deviation, min, quartiles, and max.
+- Data quality warnings for duplicate rows, columns that are at least 50% empty, and columns with only one distinct value.
 
-### Interactive Data Visualization
-- Numerical distribution using histograms.
-- Top categorical value analysis.
-- Interactive scatter plots.
-- Correlation heatmaps.
-- Interactive charts powered by Plotly.
+### Data Exploration
+- Histograms for numeric columns.
+- Top-15 value bar charts for all other columns.
+- Scatter plots for any two numeric columns, with optional colour grouping by a categorical column.
+- Correlation heatmap for all numeric columns.
+- All charts are interactive, powered by Plotly.
 
-### Data Export
-- Preview dataset records.
-- Download CSV data.
-
-### Interactive Dashboard
-- Clean and professional dashboard interface.
-- Streamlit-powered interactive components.
-- Organized data exploration workspace.
+### Data Preview & Export
+- Preview 10, 25, 50, 100, or 200 rows.
+- Download the loaded dataset as a CSV file.
 
 ---
 
@@ -51,14 +41,15 @@ The application provides dataset overviews, statistical summaries, data quality 
 
 | Technology | Purpose |
 |---|---|
-| Python | Core programming language |
+| Python 3.10+ | Core programming language |
 | Streamlit | Interactive web application |
-| Pandas | Data manipulation and analysis |
-| NumPy | Numerical computing |
+| Pandas | Data manipulation and profiling |
+| NumPy | Numerical computing and sample data generation |
 | Plotly | Interactive visualizations |
-| UV | Python package and environment management |
+| uv | Python package and environment management |
 | Pytest | Automated testing |
-| Ruff | Code formatting and linting |
+| Ruff | Linting and code formatting |
+| GitHub Actions | Continuous integration |
 | Git & GitHub | Version control |
 
 ---
@@ -68,13 +59,17 @@ The application provides dataset overviews, statistical summaries, data quality 
 ```text
 Datapilot/
 │
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # Lint, format check, and tests on every push and PR
+│
 ├── src/
 │   └── datapilot/
 │       ├── __init__.py
-│       ├── charts.py
-│       ├── loader.py
-│       ├── profiler.py
-│       └── samples.py
+│       ├── charts.py           # Plotly chart builders
+│       ├── loader.py           # CSV loading and validation
+│       ├── profiler.py         # Column and dataset profiling
+│       └── samples.py          # Synthetic sales sample dataset
 │
 ├── tests/
 │   ├── test_charts.py
@@ -82,12 +77,18 @@ Datapilot/
 │   ├── test_profiler.py
 │   └── test_samples.py
 │
-├── app.py
-├── pyproject.toml
-├── uv.lock
+├── app.py                      # Streamlit user interface
+├── pyproject.toml              # Project metadata, dependencies, and tool settings
+├── uv.lock                     # Locked dependency versions
+├── requirements.txt            # Pip-based install (alternative to uv)
+├── LICENSE
+├── .gitattributes
+├── .python-version
 ├── README.md
 └── .gitignore
 ```
+
+The UI lives in `app.py`. All data logic lives in `src/datapilot/` and has no Streamlit dependency, which keeps it easy to test.
 
 ---
 
@@ -105,9 +106,9 @@ git clone https://github.com/YOUR_USERNAME/datapilot.git
 cd datapilot
 ```
 
-### 3. Install UV
+### 3. Install uv
 
-If UV is not installed:
+If uv is not installed:
 
 ```bash
 pip install uv
@@ -118,6 +119,8 @@ pip install uv
 ```bash
 uv sync
 ```
+
+This creates a local virtual environment and installs the app, plus the dev tools (pytest and ruff).
 
 ### 5. Run the application
 
@@ -131,47 +134,68 @@ uv run streamlit run app.py
 http://localhost:8501
 ```
 
+**Windows users:** the commands work in PowerShell or in WSL. If you run the app inside WSL2, open the same `localhost:8501` address in your Windows browser.
+
+### Alternative: pip
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
 ---
 
-## Run Tests
+## Usage
 
-Execute the automated test suite:
+1. Upload a CSV file, or tick **Use built-in sales sample dataset**. If both are provided, the uploaded file is used.
+2. Review the **Dataset Overview** metrics.
+3. Open the **Data Preview** tab to browse rows and download the data as CSV.
+4. Open the **Data Profile** tab to see column types, missing values, data quality warnings, and numerical statistics.
+5. Open the **Data Exploration** tab to chart a single column, compare two numeric columns, and view the correlation heatmap.
+
+---
+
+## Configuration
+
+Limits are set as constants in code:
+
+| Setting | Location | Default |
+|---|---|---|
+| Maximum upload size | `MAX_UPLOAD_MB` in `app.py` | 50 MB |
+| Maximum rows | `MAX_ROWS` in `src/datapilot/loader.py` | 500,000 |
+
+---
+
+## Development
+
+### Run the tests
 
 ```bash
 uv run pytest -v
 ```
 
-## Code Quality
-
-Run Ruff linting:
+### Lint and format
 
 ```bash
 uv run ruff check .
-```
-
-Format the project:
-
-```bash
 uv run ruff format .
 ```
 
----
+To check formatting without changing files, as CI does:
 
-## How It Works
+```bash
+uv run ruff format --check .
+```
 
-1. Import a CSV dataset or load the sample dataset.
-2. Inspect the dataset overview.
-3. Explore individual columns and their data types.
-4. Analyze missing values and duplicate records.
-5. Review numerical statistical summaries.
-6. Generate interactive visualizations.
-7. Preview and download CSV data.
+### Continuous integration
+
+GitHub Actions runs `ruff check`, `ruff format --check`, and `pytest` on every push and pull request to `main` or `master`. The workflow is in `.github/workflows/ci.yml`.
 
 ---
 
 ## Project Objective
 
-The objective of DataPilot is to simplify the initial stages of data analysis by bringing dataset inspection, data profiling, data quality checks, statistical analysis, and visualization into a single interactive application.
+The objective of DataPilot is to simplify the early stages of data analysis by bringing dataset inspection, data profiling, data quality checks, statistical analysis, and visualization into a single interactive application.
 
 It is designed as a practical Python data analysis project with a modular architecture, reusable components, and automated tests.
 
@@ -180,13 +204,14 @@ It is designed as a practical Python data analysis project with a modular archit
 ## Future Enhancements
 
 - Excel file support.
+- Automatic date detection and parsing, for time-based charts.
 - Advanced data quality reports.
 - Automated data cleaning recommendations.
 - Outlier detection.
 - Advanced feature analysis.
-- Correlation and feature relationship analysis.
 - Automated EDA report generation.
 - Machine learning readiness assessment.
+- Sales KPI dashboard with region and date filters.
 - AI-powered natural language data analysis.
 - Database connectivity.
 
@@ -194,16 +219,16 @@ It is designed as a practical Python data analysis project with a modular archit
 
 ## Current Limitations
 
-- CSV file support is currently implemented.
-- Dataset processing is subject to configured file-size and row limits.
-- Uploaded datasets are processed during the application session and are not persistently stored.
-
+- Only CSV files are supported.
+- Files are limited to 50 MB and 500,000 rows.
+- Date columns are not parsed automatically. Dates are classified as categorical or text, so time-based charts are not available yet.
+- Uploaded datasets are processed during the current session and are not stored.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 

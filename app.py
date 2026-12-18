@@ -14,7 +14,6 @@ from datapilot.profiler import (
 )
 from datapilot.samples import make_sales_sample
 
-
 # ============================================================
 # 1. APPLICATION CONFIGURATION
 # ============================================================
